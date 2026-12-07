@@ -24,3 +24,12 @@ coverage counts reports containing each metric. Queue waits may overlap.
 When the log includes the card-memory summary, the CSV also records per-window
 VRAM and shared GPU-memory use and budgets. The JSON reports peak VRAM and
 shared-memory use, their peak budget percentages, and per-field coverage.
+
+
+## Host memory and commit pressure
+
+Use `memory_report.py` to extract the process and system memory samples emitted by `LARP_MEMORY_LOG`:
+
+    python memory_report.py run.log 2026-01-01T09:00:00Z 2026-01-01T12:00:00Z memory
+
+The CSV contains each sample; the JSON includes the samples and peak/minimum values. `private_commit_mb` is the process commit charge (`PagefileUsage`), **not** bytes currently paged out. `working_set_mb` is the resident working set. `available_physical_mb` and `commit_headroom_mb` come from `GlobalMemoryStatusEx`, so the report separates resident pressure from system commit headroom.
